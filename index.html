@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Tactical Decision System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⚽</div>
+            <div>
+                <h2>TACTIX</h2>
+                <small>FOOTBALL ANALYTICS</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <button class="nav-item active" data-section="dashboard">▦ Dashboard</button>
+        <button class="nav-item" data-section="database">♙ Player Database</button>
+        <button class="nav-item" data-section="comparison">⇄ Player Comparison</button>
+        <button class="nav-item" data-section="squad">⚽ Squad Builder</button>
+        <button class="nav-item" data-section="add-player">＋ Add Player</button>
+        <button class="nav-item" data-section="ontology">◈ RDF Ontology</button>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">FOOTBALL TACTICAL DECISION SYSTEM</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="top-right">
+                <span class="live-dot"></span>
+                <span>EA FC 26 Dataset</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section active">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">WELCOME TO TACTIX</p>
+                    <h2>Analyze Players. Build Your Strategy.</h2>
+                    <p>Explore football players, compare their abilities and build your tactical squad.</p>
+                    <button class="primary-btn" onclick="showSection('database')">
+                        Explore Players →
+                    </button>
+                </div>
+                <div class="welcome-ball">⚽</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Players</span>
+                    <h2 id="total-players">--</h2>
+                    <small>EA FC 26 database</small>
+                </div>
+                <div class="stat-card">
+                    <span>Available Positions</span>
+                    <h2 id="total-positions">--</h2>
+                    <small>Different player roles</small>
+                </div>
+                <div class="stat-card">
+                    <span>Teams</span>
+                    <h2 id="total-teams">--</h2>
+                    <small>Clubs in dataset</small>
+                </div>
+                <div class="stat-card">
+                    <span>Nations</span>
+                    <h2 id="total-nations">--</h2>
+                    <small>Player nationalities</small>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PLAYER DISCOVERY</p>
+                        <h2>Top Rated Players</h2>
+                    </div>
+                    <button class="secondary-btn" onclick="showSection('database')">
+                        View All →
+                    </button>
+                </div>
+                <div id="top-players" class="players-grid"></div>
+            </div>
+        </section>
+
+        <!-- PLAYER DATABASE -->
+        <section id="database" class="page-section">
+            <div class="section-intro">
+                <p class="eyebrow">EXPLORE THE DATABASE</p>
+                <h2>Player Database</h2>
+                <p>Search and filter players using their names, positions, teams and nations.</p>
+            </div>
+
+            <div class="filters">
+                <input id="search-input" type="text" placeholder="Search player name...">
+
+                <select id="position-filter">
+                    <option value="">All Positions</option>
+                </select>
+
+                <select id="team-filter">
+                    <option value="">All Teams</option>
+                </select>
+
+                <select id="nation-filter">
+                    <option value="">All Nations</option>
+                </select>
+
+                <button class="primary-btn" onclick="loadPlayers(1)">Search</button>
+            </div>
+
+            <div class="results-info">
+                <span id="results-count">Loading players...</span>
+            </div>
+
+            <div id="players-grid" class="players-grid"></div>
+
+            <div class="pagination">
+                <button class="secondary-btn" id="previous-page">Previous</button>
+                <span id="page-info">Page 1</span>
+                <button class="secondary-btn" id="next-page">Next</button>
+            </div>
+        </section>
+
+        <!-- COMPARISON -->
+        <section id="comparison" class="page-section">
+            <div class="section-intro">
+                <p class="eyebrow">PLAYER ANALYSIS</p>
+                <h2>Player Comparison</h2>
+                <p>Select two players to compare their football attributes.</p>
+            </div>
+
+            <div class="compare-selectors">
+                <select id="compare-one" aria-label="First player">
+                    <option value="">Select First Player</option>
+                </select>
+
+                <select id="compare-two" aria-label="Second player">
+                    <option value="">Select Second Player</option>
+                </select>
+
+                <button class="primary-btn" onclick="comparePlayers()">Compare Players</button>
+            </div>
+
+            <div id="comparison-result" class="comparison-result">
+                <p>Select two players by name to start comparing.</p>
+            </div>
+        </section>
+
+        <!-- SQUAD BUILDER -->
+        <section id="squad" class="page-section">
+            <div class="section-intro">
+                <p class="eyebrow">TACTICAL PLANNING</p>
+                <h2>Squad Builder</h2>
+                <p>Choose players from the database and place them in your tactical formation.</p>
+            </div>
+
+            <div class="squad-controls">
+                <select id="formation-select">
+                    <option value="4-3-3">4-3-3</option>
+                    <option value="4-2-3-1">4-2-3-1</option>
+                    <option value="4-4-2">4-4-2</option>
+                    <option value="3-5-2">3-5-2</option>
+                </select>
+
+                <button class="secondary-btn" onclick="clearSquad()">Clear Squad</button>
+            </div>
+
+            <div class="pitch" id="pitch">
+                <div class="pitch-line center-line"></div>
+                <div class="center-circle"></div>
+                <div class="penalty-box top-box"></div>
+                <div class="penalty-box bottom-box"></div>
+                <div id="formation-slots" class="formation-slots"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="squad-picker-title">Choose a position on the pitch</h3>
+                        <p id="squad-picker-hint">Click any position to see suitable players.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input id="squad-search" placeholder="Search player name...">
+                    <button class="primary-btn" onclick="searchSquadPlayers()">Search</button>
+                </div>
+
+                <div id="squad-player-results" class="players-grid"></div>
+            </div>
+        </section>
+
+        <!-- ADD PLAYER -->
+        <section id="add-player" class="page-section">
+            <div class="section-intro">
+                <p class="eyebrow">DATABASE MANAGEMENT</p>
+                <h2>Add New Player</h2>
+                <p>Add a custom player to your local project database.</p>
+            </div>
+
+            <form id="add-player-form" class="add-form">
+                <label>Player Name</label>
+                <input name="Name" required placeholder="Player name">
+
+                <label>Overall Rating</label>
+                <input name="OVR" type="number" min="1" max="99" required>
+
+                <label>Position</label>
+                <input name="Position" required placeholder="ST, CM, CB...">
+
+                <label>Team</label>
+                <input name="Team" placeholder="Club name">
+
+                <label>Nation</label>
+                <input name="Nation" placeholder="Country">
+
+                <label>Image URL</label>
+                <input name="card" type="url" placeholder="https://...">
+
+                <div class="attribute-inputs">
+                    <div><label>PAC</label><input name="PAC" type="number" min="0" max="99" value="50"></div>
+                    <div><label>SHO</label><input name="SHO" type="number" min="0" max="99" value="50"></div>
+                    <div><label>PAS</label><input name="PAS" type="number" min="0" max="99" value="50"></div>
+                    <div><label>DRI</label><input name="DRI" type="number" min="0" max="99" value="50"></div>
+                    <div><label>DEF</label><input name="DEF" type="number" min="0" max="99" value="50"></div>
+                    <div><label>PHY</label><input name="PHY" type="number" min="0" max="99" value="50"></div>
+                </div>
+
+                <button class="primary-btn" type="submit">Save Player</button>
+                <p id="add-message"></p>
+            </form>
+        </section>
+
+        <!-- RDF ONTOLOGY -->
+        <section id="ontology" class="page-section">
+            <div class="section-intro">
+                <p class="eyebrow">KNOWLEDGE REPRESENTATION</p>
+                <h2>RDF Ontology</h2>
+                <p>Information extracted from the original RDF ontology file.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Ontology Classes</span>
+                    <h2 id="ontology-classes-count">--</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Properties</span>
+                    <h2 id="ontology-properties-count">--</h2>
+                </div>
+                <div class="stat-card">
+                    <span>RDF Players</span>
+                    <h2 id="ontology-players-count">--</h2>
+                </div>
+            </div>
+
+            <div class="ontology-columns">
+                <div class="panel">
+                    <h3>Classes and Types</h3>
+                    <div id="ontology-classes" class="tag-list"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Properties</h3>
+                    <div id="ontology-properties" class="tag-list"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Players in RDF</h3>
+                <div id="ontology-players" class="tag-list"></div>
+            </div>
+        </section>
+
+        <footer>
+            TACTIX — Football Tactical Decision System
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
